@@ -1484,7 +1484,7 @@ button.lsTemaBtn .lsTemaTxt{display:none;font-size:13px;font-weight:700}
   inicio();
 }catch(e){try{document.documentElement.classList.remove('lsTemaPrep');}catch(_){}}})();</script>
 <!-- ===== fin lives-tema v1 (final) ===== -->
-<script>window.LS_BOT={pagina:'',llave:'sb_publishable_1g-n6UT70EUlNAo8Lyc04w_jKR4LpXZ',botones:{"COR-REG": "button[data-t=\"reg\"]", "COR-PLA": "button[data-t=\"pla\"]", "COR-PER": "button[data-t=\"cat\"]", "COR-SIS": "#tabSis", "COR-RES": "#bReabrir", "COR-COR": "button[onclick^=\"editarRegistro(\"]", "COR-ANU": "button[onclick^=\"anular(\"]"}};</script>
+<script>window.LS_BOT={pagina:'COD-PAN',llave:'sb_publishable_1g-n6UT70EUlNAo8Lyc04w_jKR4LpXZ',botones:{"COR-REG": "button[data-t=\"reg\"]", "COR-PLA": "button[data-t=\"pla\"]", "COR-PER": "button[data-t=\"cat\"]", "COR-SIS": "#tabSis", "COR-RES": "#bReabrir", "COR-COR": "button[onclick^=\"editarRegistro(\"]", "COR-ANU": "button[onclick^=\"anular(\"]"}};</script>
 <!-- ===== lives-botones v1 · 2026-12-02 · control de botones por persona (bot_api). La pantalla declara window.LS_BOT = {pagina, botones:{CODIGO:selector}}.
      Esconde lo apagado y anota el uso. Si la base no responde, todo se ve. No reemplaza los permisos de guardar. ===== -->
 <script id="lsBotJs">(function(){
@@ -1985,5 +1985,22 @@ button.lsBtn:disabled{opacity:.5;cursor:not-allowed}
 }catch(e){}})();</script>
 <!-- ===== fin lives-franja v6.1 ===== -->
 <script id="lsLimp2Js">(function(){try{if(window.top!==window.self)document.documentElement.classList.add("lsEnPortal");}catch(e){document.documentElement.classList.add("lsEnPortal");}var re=/^\s*¿\s*(C[oó]mo|Qu[eé] (hace|pasa))/i,p=0;function f(){p=0;var d=document.querySelectorAll("details");for(var i=0;i<d.length;i++){var s=d[i].querySelector("summary");if(s&&re.test(s.textContent))d[i].style.display="none";}}f();document.addEventListener("DOMContentLoaded",f);try{new MutationObserver(function(){if(!p){p=1;setTimeout(f,60);}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
+<script id="lsPanFormJs">(function(){try{
+if(!/[?&]embebido=1/.test(location.search)||window.parent===window)return;
+var LIMPIA={corregir:'vCuerpo',guardarPersona:'vCuerpo',guardarOperacion:'vCuerpo',subirMintrab:'sisTexto',anular:'',reabrirSemana:''},tocadas=[];
+function zona(e){return e&&e.closest?e.closest('#fondo,#p-sis'):null;}
+function anota(ev){var t=ev.target;if(!t||!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.readOnly||/^(irA|verAnul|sisLunes)$/.test(t.id||''))return;
+  var z=zona(t);if(z&&tocadas.indexOf(z)<0)tocadas.push(z);}
+document.addEventListener('input',anota,true);document.addEventListener('change',anota,true);
+function suelta(z){var i=tocadas.indexOf(z);if(i>=0)tocadas.splice(i,1);}
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('#hLimpiar,#tNuevo,#eNuevo');if(b)suelta(zona(b));});
+var fo=document.getElementById('fondo');if(fo)new MutationObserver(function(){if(!fo.classList.contains('ver'))suelta(fo);}).observe(fo,{attributes:true,attributeFilter:['class']});
+var api0=window.api;
+window.api=function(a,d){return Promise.resolve(api0.apply(this,arguments)).then(function(r){
+  if(LIMPIA[a]&&!(r&&r.ok===false)){LIMPIA[a].split(',').forEach(function(id){var e=document.getElementById(id);if(e)suelta(zona(e));});window.parent.postMessage({ls:'guardado'},location.origin);}
+  return r;});};
+function sucio(){return tocadas.some(function(z){return z.id==='fondo'?z.classList.contains('ver'):!!document.getElementById('sisTexto').value.trim();});}
+window.addEventListener('message',function(e){if(e.source===window.parent&&e.data&&e.data.ls==='sucio?')window.parent.postMessage({ls:'sucio',valor:sucio()},location.origin);});
+}catch(x){}})();</script>
 </body>
 </html>
